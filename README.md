@@ -28,5 +28,5 @@ Aplikasi web berbasis **Python (Flask)** dan **TensorFlow/Keras** untuk mengenal
    ```bash
    python app.py
 5. **Buka di browser:**
-Akses http://127.0.0.1:5000, unggah foto kemasan plastik, lalu klik tombol identifikasi.
+<br>Akses http://127.0.0.1:5000, unggah foto kemasan plastik, lalu klik tombol identifikasi.
 
