@@ -1,0 +1,65 @@
+{
+  "1": {
+    "code": "1",
+    "name": "PET / PETE",
+    "material": "Polyethylene Terephthalate",
+    "characteristics": "Jernih, ringan, kuat, dan menjadi penghalang yang baik terhadap gas maupun kelembapan.",
+    "usage": "Botol air mineral, botol minuman bersoda, dan wadah selai atau saus sekali pakai.",
+    "reuse_guidance": "Umumnya dirancang untuk sekali pakai. Hindari penggunaan berulang untuk air panas atau terkena paparan sinar matahari langsung karena dapat memengaruhi kondisi kemasan, dan periksa juga kondisi fisik kemasan.",
+    "sdg_impact": "Mendukung SDG 11 dan SDG 13 melalui pemilahan kemasan sekali pakai agar tidak menumpuk di lingkungan perkotaan dan mengurangi emisi dari produksi plastik baru."
+  },
+  "2": {
+    "code": "2",
+    "name": "HDPE",
+    "material": "High-Density Polyethylene",
+    "characteristics": "Kaku, kuat, buram (tidak transparan), serta tahan terhadap kelembapan dan berbagai bahan kimia.",
+    "usage": "Botol susu, botol deterjen, botol sampo, galon air tertentu, dan beberapa jenis talenan.",
+    "reuse_guidance": "Relatif aman digunakan kembali untuk penyimpanan non-pangan atau wadah yang memang dirancang untuk penggunaan berulang, selama tidak retak atau tergores.",
+    "sdg_impact": "Mendukung SDG 11 dan SDG 13 melalui pemakaian ulang wadah yang tepat guna serta pemilahan material plastik di fasilitas pengelolaan sampah."
+  },
+  "3": {
+    "code": "3",
+    "name": "PVC",
+    "material": "Polyvinyl Chloride",
+    "characteristics": "Keras dan kaku (atau lentur dengan tambahan zat aditif), tahan bahan kimia, namun kurang sesuai untuk paparan panas.",
+    "usage": "Pipa, mainan anak-anak, botol deterjen, botol sampo, dan kemasan non-pangan tertentu.",
+    "reuse_guidance": "Tidak disarankan untuk penggunaan berulang sebagai wadah makanan atau minuman, terutama yang bersuhu panas dan perhatikan juga kondisi kemasan.",
+    "sdg_impact": "Mendukung SDG 11 dan SDG 13 dengan mencegah kesalahan pemakaian ulang dan menghindari pembakaran limbah plastik yang merugikan lingkungan."
+  },
+  "4": {
+    "code": "4",
+    "name": "LDPE",
+    "material": "Low-Density Polyethylene",
+    "characteristics": "Lentur, ringan, fleksibel, tidak mudah pecah, dan memiliki ketahanan yang baik terhadap kelembapan.",
+    "usage": "Kantong plastik tipis, plastik pembungkus tertentu, dan botol peras.",
+    "reuse_guidance": "Dapat digunakan kembali untuk kebutuhan tertentu selama kondisi kemasan masih baik, bersih, dan tidak terkena suhu panas berlebih.",
+    "sdg_impact": "Mendukung SDG 11 dan SDG 13 dengan mendorong penggunaan kembali kantong/kemasan yang layak sebelum dibuang sehingga mengurangi limbah kemasan di lingkungan."
+  },
+  "5": {
+    "code": "5",
+    "name": "PP",
+    "material": "Polypropylene",
+    "characteristics": "Kuat, ringan, memiliki ketahanan panas yang relatif baik, serta tahan terhadap lemak dan berbagai bahan kimia.",
+    "usage": "Wadah makanan, gelas minuman ringan, sedotan, dan tutup botol.",
+    "reuse_guidance": "Dapat digunakan kembali apabila produk memang dirancang untuk penggunaan berulang, tetapi periksa kembali kondisi fisik kemasan (tidak retak/rusak berat).",
+    "sdg_impact": "Mendukung SDG 11 dan SDG 13 dengan mengoptimalkan pemakaian ulang wadah yang aman agar mengurangi timbunan sampah kemasan harian."
+  },
+  "6": {
+    "code": "6",
+    "name": "PS",
+    "material": "Polystyrene",
+    "characteristics": "Ringan, kaku atau berbentuk busa (styrofoam), isolator panas, namun rapuh dan kurang tahan suhu tinggi.",
+    "usage": "Wadah makanan bawa pulang (styrofoam), gelas sekali pakai, dan kemasan pelindung.",
+    "reuse_guidance": "Umumnya untuk sekali pakai. Hindari penggunaan berulang untuk makanan/minuman panas atau pemanasan suhu tinggi dan perhatikan juga kondisi fisik kemasan.",
+    "sdg_impact": "Mendukung SDG 11 dan SDG 13 dengan mengedukasi batas pemakaian ulang dan pemilahan sampah kemasan di lingkungan sekitar."
+  },
+  "7": {
+    "code": "7",
+    "name": "Other",
+    "material": "Other Plastics (Polikarbonat, BPA, Plastik Berbasis Bio, dll.)",
+    "characteristics": "Mencakup berbagai jenis resin plastik lain di luar kode 1–6 dengan sifat material yang berbeda-beda sesuai jenis resinnya.",
+    "usage": "Wadah khusus tertentu, beberapa jenis galon/botol, komponen, dan plastik berbasis bio.",
+    "reuse_guidance": "Periksa petunjuk produsen dan label material secara cermat sebelum digunakan kembali, serta hentikan pemakaian jika kemasan sudah rusak, buram, atau tergores parah.",
+    "sdg_impact": "Mendukung SDG 9, SDG 11, dan SDG 13 melalui identifikasi digital yang membantu pengguna memahami jenis resin dan mengelola kemasan secara lebih tepat."
+  }
+}

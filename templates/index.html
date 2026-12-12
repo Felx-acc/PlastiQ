@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlastiQ — Identifikasi Kode RIC Plastik</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: #f3f7f5;
+      color: #1f2937;
+      padding: 28px 16px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      color: #0f766e;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #5eead4;
+      border-radius: 12px;
+      padding: 28px 16px;
+      background-color: #f0fdfa;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .upload-box:hover {
+      border-color: #0f766e;
+      background-color: #e6fffa;
+    }
+
+    .upload-box strong {
+      color: #0f172a;
+      font-size: 0.98rem;
+    }
+
+    .upload-box small {
+      display: block;
+      color: #64748b;
+      margin-top: 6px;
+      font-size: 0.84rem;
+    }
+
+    #previewImage {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      object-fit: contain;
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background-color: #0f766e;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #115e59;
+    }
+
+    .btn-primary:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      text-align: center;
+      color: #0f766e;
+      font-weight: 500;
+      display: none;
+    }
+
+    .error-box {
+      border-left: 5px solid #dc2626;
+      background-color: #fef2f2;
+      display: none;
+    }
+
+    .error-box h3 {
+      color: #b91c1c;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .error-box p {
+      color: #7f1d1d;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .warning-box {
+      border-left: 4px solid #d97706;
+      background-color: #fffbeb;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .result-box {
+      display: none;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 14px;
+    }
+
+    .ric-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background-color: #0f766e;
+      color: #ffffff;
+      font-size: 1.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .confidence-tag {
+      display: inline-block;
+      margin-top: 5px;
+      background-color: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .info-section {
+      margin-bottom: 14px;
+    }
+
+    .info-section h4 {
+      color: #0f766e;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .info-section p {
+      color: #374151;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .info-section.highlight {
+      background-color: #f0fdfa;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .info-section:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PlastiQ</h1>
+      <p>Identifikasi Simbol Resin Identification Code (RIC 1–7) pada Kemasan Plastik</p>
+    </header>
+
+    <section class="card">
+      <label for="imageInput" class="upload-box">
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <div id="uploadPlaceholder">
+          <strong>Klik untuk memilih atau memotret foto simbol RIC</strong>
+          <small>Pastikan angka 1–7 pada simbol segitiga terlihat jelas (JPG, PNG, WEBP)</small>
+        </div>
+        <img id="previewImage" alt="Preview gambar simbol RIC" />
+      </label>
+
+      <button id="identifyBtn" class="btn-primary" disabled>Identifikasi Kode RIC</button>
+    </section>
+
+    <section id="loadingBox" class="card status-box">
+      Sedang menganalisis gambar menggunakan model AI PlastiQ...
+    </section>
+
+    <section id="errorBox" class="card error-box">
+      <h3>Kode RIC Tidak Dikenali</h3>
+      <p id="errorMessage"></p>
+    </section>
+
+    <section id="resultBox" class="card result-box">
+      <div id="warningBox" class="warning-box">
+        <strong>Peringatan:</strong> Tingkat keyakinan AI masih di bawah 50%. Hasil deteksi AI bisa saja salah. <br> Silakan cek kembali simbol dan angka RIC pada kemasan secara langsung.
+      </div>
+
+      <div class="result-header">
+        <div class="ric-badge" id="ricCode">-</div>
+        <div>
+          <h2 id="ricName">-</h2>
+          <p id="ricMaterial" style="color:#4b5563; font-size:0.9rem;"></p>
+          <span class="confidence-tag" id="ricConfidence">Keyakinan: -</span>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h4>Karakteristik Umum Material</h4>
+        <p id="ricCharacteristics"></p>
+      </div>
+
+      <div class="info-section">
+        <h4>Contoh Penggunaan Sehari-hari</h4>
+        <p id="ricUsage"></p>
+      </div>
+
+      <div class="info-section highlight">
+        <h4>Panduan Penggunaan Ulang</h4>
+        <p id="ricReuse"></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const LOW_CONFIDENCE_THRESHOLD = 50;
+
+    const imageInput = document.getElementById("imageInput");
+    const previewImage = document.getElementById("previewImage");
+    const uploadPlaceholder = document.getElementById("uploadPlaceholder");
+    const identifyBtn = document.getElementById("identifyBtn");
+
+    const loadingBox = document.getElementById("loadingBox");
+    const errorBox = document.getElementById("errorBox");
+    const errorMessage = document.getElementById("errorMessage");
+    const resultBox = document.getElementById("resultBox");
+    const warningBox = document.getElementById("warningBox");
+
+    let selectedFile = null;
+
+    imageInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      selectedFile = file;
+      previewImage.src = URL.createObjectURL(file);
+      previewImage.style.display = "block";
+      uploadPlaceholder.style.display = "none";
+      identifyBtn.disabled = false;
+
+      errorBox.style.display = "none";
+      resultBox.style.display = "none";
+      warningBox.style.display = "none";
+    });
+
+    identifyBtn.addEventListener("click", async () => {
+      if (!selectedFile) return;
+
+      loadingBox.style.display = "block";
+      errorBox.style.display = "none";
+      resultBox.style.display = "none";
+      warningBox.style.display = "none";
+      identifyBtn.disabled = true;
+
+      const formData = new FormData();
+      formData.append("image", selectedFile);
+
+      try {
+        const response = await fetch("/api/predict", {
+          method: "POST",
+          body: formData
+        });
+        const result = await response.json();
+
+        if (!result.success) {
+          errorMessage.textContent = result.message || "Kode RIC tidak berhasil dikenali. Silakan unggah ulang foto yang lebih jelas.";
+          errorBox.style.display = "block";
+        } else {
+          const confValue = parseFloat(result.confidence);
+          if (!Number.isNaN(confValue) && confValue < LOW_CONFIDENCE_THRESHOLD) {
+            warningBox.style.display = "block";
+          } else {
+            warningBox.style.display = "none";
+          }
+
+          document.getElementById("ricCode").textContent = result.data.code;
+          document.getElementById("ricName").textContent = result.data.name;
+          document.getElementById("ricMaterial").textContent = result.data.material;
+          document.getElementById("ricConfidence").textContent = `Keyakinan Model: ${result.confidence}%`;
+          document.getElementById("ricCharacteristics").textContent = result.data.characteristics;
+          document.getElementById("ricUsage").textContent = result.data.usage;
+          document.getElementById("ricReuse").textContent = result.data.reuse_guidance;
+          resultBox.style.display = "block";
+        }
+      } catch (err) {
+        errorMessage.textContent = "Gagal terhubung ke server Flask. Pastikan 'python app.py' sedang berjalan.";
+        errorBox.style.display = "block";
+      } finally {
+        loadingBox.style.display = "none";
+        identifyBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
