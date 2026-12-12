@@ -27,6 +27,6 @@ Aplikasi web berbasis **Python (Flask)** dan **TensorFlow/Keras** untuk mengenal
 4. **Jalankan server Flask:**
    ```bash
    python app.py
-5. Buka di browser:
+5. **Buka di browser:**
 Akses http://127.0.0.1:5000, unggah foto kemasan plastik, lalu klik tombol identifikasi.
 EOF
