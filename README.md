@@ -21,9 +21,12 @@ Aplikasi web berbasis **Python (Flask)** dan **TensorFlow/Keras** untuk mengenal
    python3 -m venv .venv
    source .venv/bin/activate   # macOS/Linux
    # .venv\Scripts\activate    # Windows
-4. **Instal seluruh dependensi:**
+3. **Instal seluruh dependensi:**
    ```bash
    pip install -r requirements.txt
-6. **Jalankan server Flask:**
+4. **Jalankan server Flask:**
    ```bash
    python app.py
+5. Buka di browser:
+Akses http://127.0.0.1:5000, unggah foto kemasan plastik, lalu klik tombol identifikasi.
+EOF
