@@ -8,8 +8,8 @@ import tensorflow as tf
 
 app = Flask(__name__)
 
-MODEL_PATH = os.path.join("model", "plastiq_cnn_model.keras")
-CLASS_NAMES_PATH = os.path.join("model", "class_names.json")
+MODEL_PATH = os.path.join("model", "plastiq_experiment2_model.keras")
+CLASS_NAMES_PATH = os.path.join("model", "experiment2_class_names.json")
 DATABASE_PATH = os.path.join("database", "plastic.json")
 
 IMG_SIZE = (224, 224)
