@@ -16,8 +16,8 @@ Aplikasi web berbasis **Python (Flask)** dan **TensorFlow/Keras** untuk mengenal
    ```bash
    git clone [https://github.com/Felx-acc/PlastiQ.git](https://github.com/Felx-acc/PlastiQ.git)
    cd PlastiQ
-python3 -m venv .venv
+python3 -m venv .venv <br>
 source .venv/bin/activate   # macOS/Linux <br>
 .venv\Scripts\activate    # Windows
-pip install -r requirements.txt
+pip install -r requirements.txt <br>
 python app.py
